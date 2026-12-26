@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퍼펙트수도설비 30초 자가진단기</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="퍼펙트수도설비 30초 자가진단기">
+<meta property="og:description" content="일산·고양·파주·김포 · 언수도·해빙·하수구·변기·수전·분배기, 무조건 부르기 전에 30초 확인하세요!">
+<meta name="description" content="일산·고양·파주·김포 퍼펙트수도설비 30초 자가진단기. 직접 해결 가능한지, 바로 조치가 필요한지 확인하고 문자·전화하세요.">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F0F2F5;
+    --text: #111214;
+    --quiet: #5C616B;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --accent: #1D4ED8;
+    --on-accent: #FFFFFF;
+    --ok: #15803D;
+    --ok-bg: #DCFCE7;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --danger: #B91C1C;
+    --danger-bg: #FEE2E2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --accent: #3B82F6;
+      --on-accent: #FFFFFF;
+      --ok: #4ADE80;
+      --ok-bg: rgb(34 197 94 / .18);
+      --warn: #FBBF24;
+      --warn-bg: rgb(245 158 11 / .2);
+      --danger: #F87171;
+      --danger-bg: rgb(239 68 68 / .2);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .header {
+    padding: 4px 2px 2px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .sub {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .q-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt {
+    appearance: none;
+    border: 0;
+    width: 100%;
+    text-align: left;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 14px 16px;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .opt:active { transform: scale(.98); opacity: .88; }
+  .opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt-main {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .opt-sub {
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.35;
+  }
+  .back-btn {
+    appearance: none;
+    border: 0;
+    align-self: flex-start;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .back-btn:active { transform: scale(.96); }
+  .badge {
+    align-self: flex-start;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    line-height: 1.2;
+  }
+  .badge.ok { color: var(--ok); background: var(--ok-bg); }
+  .badge.warn { color: var(--warn); background: var(--warn-bg); }
+  .badge.danger { color: var(--danger); background: var(--danger-bg); }
+  .res-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .res-lead {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .sec {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sec-h {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .steps {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .dont {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--danger);
+    font-weight: 600;
+  }
+  .btn-secondary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .btn {
+    appearance: none;
+    border: 0;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:active { transform: scale(.98); opacity: .9; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .sms-box {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .foot {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--quiet);
+    padding: 4px 8px 0;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <h1>퍼펙트수도설비 30초 자가진단기</h1>
+      <p class="sub">무조건 출장 부르시기 전에 먼저 확인해 보세요. 직접 해결 가능한지, 바로 조치가 필요한지 30초 만에 알려 드립니다.</p>
+    </header>
+
+    <div id="step1" style="display:flex;flex-direction:column;gap:14px;">
+      <section class="card" aria-label="겨울철 해빙 및 동파">
+        <h2 class="q-title">겨울철 해빙 · 동파</h2>
+        <div class="opt-list">
+          <button type="button" class="opt" data-id="cold">
+            <span class="opt-main">찬물만 안 나와요</span>
+            <span class="opt-sub">온수 쪽은 확인 전이거나 조금씩 나옴</span>
+          </button>
+          <button type="button" class="opt" data-id="hot">
+            <span class="opt-main">온수(뜨거운 물)만 안 나와요</span>
+            <span class="opt-sub">찬물은 정상으로 잘 나옴</span>
+          </button>
+          <button type="button" class="opt" data-id="both">
+            <span class="opt-main">찬물 · 온수 둘 다 안 나와요</span>
+            <span class="opt-sub">집 안 전체 또는 특정 공간 단수</span>
+          </button>
+          <button type="button" class="opt" data-id="outdoor">
+            <span class="opt-main">야외 부동전 · 마당 수도꼭지가 얼었어요</span>
+            <span class="opt-sub">손잡이가 안 돌아가거나 물이 안 나옴</span>
+          </button>
+          <button type="button" class="opt" data-id="burst">
+            <span class="opt-main">계량기 · 배관이 터졌거나 물이 새요</span>
+            <span class="opt-sub">유리 파손, 균열, 바닥 물 고임</span>
+          </button>
+          <button type="button" class="opt" data-id="meter">
+            <span class="opt-main">계량기 · 메인 밸브가 어디 있는지 모르겠어요</span>
+            <span class="opt-sub">아파트 · 빌라 · 단독주택 위치 찾기</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="사계절 자주 찾는 고장">
+        <h2 class="q-title">사계절 자주 찾는 고장</h2>
+        <div class="opt-list">
+          <button type="button" class="opt" data-id="drain">
+            <span class="opt-main">하수구 · 싱크대가 막히거나 역류해요</span>
+            <span class="opt-sub">물이 안 내려감, 거품·하수 물 넘침</span>
+          </button>
+          <button type="button" class="opt" data-id="toilet">
+            <span class="opt-main">변기가 막혔거나 물이 계속 흘러요</span>
+            <span class="opt-sub">물 내림 약함, 물탱크에서 물 소리 지속</span>
+          </button>
+          <button type="button" class="opt" data-id="faucet">
+            <span class="opt-main">수전 · 세면대 · 호스에서 물이 새요</span>
+            <span class="opt-sub">잠가도 뚝뚝, 싱크대 밑·천장 물 고임</span>
+          </button>
+          <button type="button" class="opt" data-id="boiler">
+            <span class="opt-main">보일러 분배기 누수 · 난방이 안 돼요</span>
+            <span class="opt-sub">밸브 젖음, 방바닥 일부만 차가움</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <section id="step2" class="card hidden" aria-live="polite">
+      <button type="button" id="backBtn" class="back-btn">← 증상 다시 고르기</button>
+      <span id="resBadge" class="badge"></span>
+      <h2 id="resTitle" class="res-title"></h2>
+      <p id="resLead" class="res-lead"></p>
+
+      <div class="sec">
+        <h3 class="sec-h">지금 안전하게 해 볼 수 있는 방법</h3>
+        <ol id="resSteps" class="steps"></ol>
+      </div>
+
+      <div class="sec">
+        <h3 class="sec-h">절대 하지 마세요</h3>
+        <p id="resDont" class="dont"></p>
+      </div>
+
+      <div class="cta-group">
+        <a href="tel:010-4848-2567" class="btn btn-primary">바로 전화 연결 (010-4848-2567)</a>
+        <a id="smsBtn" href="sms:01048482567" class="btn btn-secondary">증상 문자 바로 보내기</a>
+      </div>
+
+      <div class="sec">
+        <h3 class="sec-h">문자로 보낼 내용 (직접 복사하실 때)</h3>
+        <pre id="smsText" class="sms-box"></pre>
+      </div>
+    </section>
+
+    <footer class="foot">
+      퍼펙트수도설비 · 15년 이상 경력 직접 시공<br>
+      출장: 일산 · 고양 · 파주 · 김포<br>
+      월~토 08:00~20:00 (동절기·해빙기 24시간 긴급출장)
+    </footer>
+  </main>
+
+<script>
+const DATA = {
+  cold: {
+    level: 'ok',
+    badge: '직접 시도 가능',
+    title: '찬물 배관 표면이 살짝 얼었을 수 있어요',
+    lead: '외부 노출 배관이나 싱크대·세탁실 벽 쪽 찬물관이 얼면 찬물만 멈춥니다. 아래 방법으로 15~20분 먼저 시도해 보세요.',
+    steps: [
+      '수도꼭지를 찬물 쪽으로 살짝 열어 둡니다 (녹기 시작할 때 바로 확인하기 위해서입니다).',
+      '얼어 있는 노출 배관에 마른 수건을 감고 미지근한 물(약 40℃)을 천천히 붓거나, 드라이기를 15cm 이상 띄워 약풍으로 쐬어 줍니다.',
+      '20분 이상 해도 반응이 없으면 벽 속 깊은 곳이 언 상태라 스팀 해빙이 필요합니다.'
+    ],
+    dont: '끓는 물(80~100℃)을 갑자기 붓거나 가스 토치를 대지 마세요. 배관이나 밸브가 급팽창해 한 번에 터집니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 찬물만 안 나옵니다.\n(수전/배관 사진 같이 보내드리겠습니다)'
+  },
+  hot: {
+    level: 'warn',
+    badge: '주의 필요 · 흔한 겨울 고장',
+    title: '보일러 아래 직수·온수관이 얼었습니다',
+    lead: '찬물은 나오는데 온수만 안 나오면 10곳 중 8~9곳은 보일러실 아래 얇은 직수·온수 배관이나 분배기 연결부 동결입니다.',
+    steps: [
+      '보일러실 창문을 닫고 실내 온도를 올린 뒤, 보일러 아래 노출된 은색/백색 배관에 보온재가 젖어 있지 않은지 확인합니다.',
+      '드라이기를 15~20cm 띄워 중약풍으로 보일러 아래 배관(직수·온수)을 천천히 데워 줍니다.',
+      '온수 쪽 수도꼭지를 살짝 열어 두고 15~30분 지나도 안 나오면 배관 안쪽 결빙이라 무리하지 말고 전문 해빙을 받으시는 게 안전합니다.'
+    ],
+    dont: '보일러 본체 안이나 전선 부위에 물을 붓거나 열을 가까이 대지 마세요. 누전·기판 고장으로 수리비가 훨씬 커집니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 찬물은 나오는데 온수만 안 나옵니다.\n(보일러 아래 배관 사진 같이 보내드리겠습니다)'
+  },
+  both: {
+    level: 'warn',
+    badge: '주의 필요 · 계량기 확인',
+    title: '계량기나 메인 배관이 얼었을 가능성이 큽니다',
+    lead: '집 안 모든 수도가 멈췄다면 계량기함 동결 또는 아파트/건물 전체 단수일 수 있습니다.',
+    steps: [
+      '관리사무소(또는 옆집)에 먼저 물어봐서 우리 집만 안 나오는지 확인합니다.',
+      '계량기함 유리가 깨지거나 바늘이 멈춘 건 아닌지 눈으로만 확인하고, 이상이 없다면 미지근한 물 수건이나 드라이기 약풍으로 천천히 녹여 봅니다.',
+      '계량기 자체 유리가 깨졌거나 물이 고여 있다면 지자체 수도사업소에 신고하시고, 계량기 안쪽 배관이 얼었으면 스팀 해빙을 요청해 주세요.'
+    ],
+    dont: '얼어붙은 계량기나 메인 밸브에 뜨거운 물을 붓거나 망치로 두드리지 마세요. 깨지면 계량기 교체와 누수 피해가 동시에 발생합니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 찬물·온수 둘 다 안 나옵니다.\n(계량기함 사진 같이 보내드리겠습니다)'
+  },
+  outdoor: {
+    level: 'warn',
+    badge: '주의 필요 · 강제 회전 금지',
+    title: '야외 부동전(마당 수도) 동결입니다',
+    lead: '기온이 영하로 뚝 떨어지는 날 야외 부동전이나 베란다 수도꼭지가 자주 얼어붙습니다.',
+    steps: [
+      '먼저 수도꼭지나 부동전 손잡이에 힘을 주지 말고 그대로 두세요.',
+      '마른 수건을 감싼 뒤 미지근한 물을 천천히 부어 녹이고, 녹은 뒤에는 부동전 배수구로 물이 잘 빠지는지 확인합니다.',
+      '땅속 깊은 곳까지 얼었거나 손잡이가 헛돌면 스팀 해빙과 부동전 교체 점검이 필요합니다.'
+    ],
+    dont: '안 돌아가는 부동전 손잡이를 스패너나 힘으로 억지로 돌리지 마세요. 내부 스핀들이나 배관이 부러집니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 야외 부동전(마당 수도)이 얼었습니다.\n(부동전 사진 같이 보내드리겠습니다)'
+  },
+  burst: {
+    level: 'danger',
+    badge: '즉시 조치 · 출동 권장',
+    title: '먼저 메인 밸브부터 잠가 주세요!',
+    lead: '배관이나 계량기가 터졌을 때는 해빙이 아니라 누수 피해(아랫집 침수 등)를 막는 게 1순위입니다.',
+    steps: [
+      '지금 바로 집 안 메인 수도 밸브(또는 계량기 옆 밸브)를 시계 방향으로 끝까지 잠급니다.',
+      '전기 콘센트나 보일러 전원 근처에 물이 닿았으면 차단기를 내리고, 고인 물은 수건으로 닦아 냅니다.',
+      '터진 부위 사진 한 장과 동네 이름을 문자로 보내 주시면 바로 출동 일정을 잡아 드립니다.'
+    ],
+    dont: '물이 새는 상태에서 밸브를 연 채로 녹이거나 테이프만 감고 버티지 마세요. 아랫집 천장 침수로 이어질 수 있습니다.',
+    sms: '[퍼펙트수도설비 긴급 문의]\n동네: \n증상: 배관/계량기가 터져 물이 샙니다.\n(메인 밸브 잠금 여부: 예 / 아니오)'
+  },
+  meter: {
+    level: 'ok',
+    badge: '위치 안내 · 집 형태별',
+    title: '우리 집 수도 계량기 · 메인 밸브 찾는 법',
+    lead: '요즘 아파트·빌라는 철문 안에 숨어 있어 평소엔 잘 안 보입니다. 집 형태별로 딱 여기부터 열어 보세요.',
+    steps: [
+      '아파트: 현관문 바로 옆 복도 벽에 있는 회색·흰색 철문(PD함/양수기함)을 열어 보세요. 계량기와 밸브(시계 방향으로 잠금)가 들어 있습니다. 오래된 복도식 아파트는 복도 끝이나 아래층·현관 바닥 뚜껑에 있기도 합니다.',
+      '빌라 · 다세대주택: 1층 주차장·계단 밑·건물 외벽에 집마다 호수가 적힌 계량기함이 모여 있습니다. 세대 안에서는 보일러실 아래나 싱크대 하부장 안쪽에서 온수/직수 밸브를 찾을 수 있습니다.',
+      '단독주택 · 상가: 대문 안쪽 마당 바닥이나 담장·건물 외벽 쪽 사각형 철제/플라스틱 뚜껑(맨홀)을 열어 보세요. 어두우니 휴대폰 손전등을 켜고 확인하세요.'
+    ],
+    dont: '밸브가 뻑뻑해서 안 돌아갈 때 스패너로 무리하게 비틀지 마세요. 밸브 손잡이가 부러지면 물이 멈추지 않을 수 있습니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n집 형태: 아파트 / 빌라 / 단독주택\n증상: 계량기 위치 확인이 어렵거나 밸브가 안 잠깁니다.'
+  },
+  drain: {
+    level: 'warn',
+    badge: '주의 필요 · 역류 확인',
+    title: '싱크대·바닥 배수관 기름 슬러지 막힘일 수 있어요',
+    lead: '거름망만 막힌 가벼운 증상이면 직접 풀리지만, 세탁기·싱크대 물을 쓸 때 바닥 하수구로 올라오면 공용·메인 배관 막힘입니다.',
+    steps: [
+      '싱크대·세면대 거름망과 트랩에 낀 머리카락·음식물 찌꺼기를 먼저 비우고 뜨거운 물이 아닌 따뜻한 물로 흘려 봅니다.',
+      '가벼운 막힘이면 뚫어뻥을 수직으로 5~10회 펌핑해 봅니다.',
+      '바닥 하수구에서 물이 역류하거나 꾸르륵 소리가 계속 나면 내시경·장비 통수가 필요하니 물을 더 쓰지 말고 사진과 함께 연락해 주세요.'
+    ],
+    dont: '강한 배수관 세정제(락스+산성 세제 등)를 여러 종류 섞어 붓거나 끓는 물을 계속 붓지 마세요. 유독가스가 나오거나 PVC 주름호스가 녹습니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 하수구/싱크대가 막히거나 역류합니다.\n(막힌 위치: 싱크대 / 욕실 / 세탁실)'
+  },
+  toilet: {
+    level: 'ok',
+    badge: '직접 시도 가능',
+    title: '변기 막힘 또는 물탱크 부속 노후입니다',
+    lead: '물탱크에서 물이 계속 흐르는 소리는 대부분 필밸브·물마개(부품) 닳음이고, 막힘은 휴지·이물질이 걸린 경우입니다.',
+    steps: [
+      '물이 계속 흘러넘치면 변기 뒤 벽 쪽 앵글밸브(작은 밸브)를 시계 방향으로 잠그세요.',
+      '단순 휴지 막힘이면 뚫어뻥이나 뜨거운 물(60℃ 이하) + 주방세제 조금 넣고 20분 기다렸다 내려 봅니다.',
+      '칫솔·면도기·장난감 등 단단한 물건이 들어갔다면 억지로 내리지 말고 바로 연락해 주셔야 변기를 뜯지 않고 빼기 쉽습니다.'
+    ],
+    dont: '단단한 이물질이 빠졌을 때 물을 계속 내리거나 옷걸이 철사로 무리하게 쑤시지 마세요. 배관 깊숙이 박혀 수리비가 커집니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 변기가 막혔거나 물이 계속 흐릅니다.\n(이물질 유입 여부: 예 / 아니오)'
+  },
+  faucet: {
+    level: 'warn',
+    badge: '주의 필요 · 누수 확인',
+    title: '수전 카트리지·패킹·고압호스 노후일 수 있어요',
+    lead: '수전을 잠가도 뚝뚝 떨어지거나 싱크대 아래 호스가 젖어 있으면, 밤사이 압력이 올라가 크게 터질 수 있습니다.',
+    steps: [
+      '싱크대·세면대 아래 장 문을 열고 직수·온수 앵글밸브(보통 2개)를 시계 방향으로 잠가 물이 멈추는지 확인합니다.',
+      '물기가 떨어지는 정확한 위치(수전 몸통 / 호스 연결부 / 트랩)를 마른 휴지로 닦고 사진 한 장 찍어 두세요.',
+      '수전 모델에 따라 카트리지 교체 또는 수전 통교체로 깔끔하게 해결됩니다.'
+    ],
+    dont: '오래된 고압호스나 싱크대 아래 밸브가 녹슬었을 때 펜치로 억지로 조이지 마세요. 나사산이 뭉개져 물이 멈추지 않을 수 있습니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 수전/세면대/호스에서 물이 샙니다.\n(물 새는 곳 사진 같이 보내드리겠습니다)'
+  },
+  boiler: {
+    level: 'warn',
+    badge: '주의 필요 · 분배기 점검',
+    title: '보일러 분배기 밸브·에어 차임 점검이 필요해요',
+    lead: '특정 방만 차갑거나 분배기 밸브 아래가 젖어 있으면 분배기 부속 노후·누수 또는 배관 공기(에어) 문제입니다.',
+    steps: [
+      '분배기 주변 바닥이 젖어 있다면 젖은 곳에 수건을 받치고 보일러 전원을 잠시 껐다 확인해 주세요.',
+      '일부 방만 안 따뜻하면 해당 방 밸브가 열려 있는지(보통 배관 방향과 나란히 = 열림)만 가볍게 확인합니다.',
+      '밸브 몸통이나 연결 너트에서 물이 배어 나오면 분배기 밸브/세트 교체가 필요하니 사진 한 장 보내 주세요.'
+    ],
+    dont: '녹슨 분배기 에어밸브나 황동 밸브를 억지로 돌리지 마세요. 한 번 부러지면 집 안 난방수가 한꺼번에 쏟아집니다.',
+    sms: '[퍼펙트수도설비 문의]\n동네: \n증상: 보일러 분배기 누수 또는 난방이 안 됩니다.\n(분배기 사진 같이 보내드리겠습니다)'
+  }
+};
+
+const step1 = document.getElementById('step1');
+const step2 = document.getElementById('step2');
+const resBadge = document.getElementById('resBadge');
+const resTitle = document.getElementById('resTitle');
+const resLead = document.getElementById('resLead');
+const resSteps = document.getElementById('resSteps');
+const resDont = document.getElementById('resDont');
+const backBtn = document.getElementById('backBtn');
+const smsBtn = document.getElementById('smsBtn');
+const smsText = document.getElementById('smsText');
+
+function buildSmsHref(body) {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const sep = isIOS ? '&' : '?';
+  return 'sms:01048482567' + sep + 'body=' + encodeURIComponent(body);
+}
+
+function showResult(id) {
+  const item = DATA[id];
+  if (!item) return;
+  resBadge.className = 'badge ' + item.level;
+  resBadge.textContent = item.badge;
+  resTitle.textContent = item.title;
+  resLead.textContent = item.lead;
+  resSteps.innerHTML = '';
+  item.steps.forEach((s) => {
+    const li = document.createElement('li');
+    li.textContent = s;
+    resSteps.appendChild(li);
+  });
+  resDont.textContent = item.dont;
+  smsText.textContent = item.sms;
+  smsBtn.href = buildSmsHref(item.sms);
+  step1.classList.add('hidden');
+  step2.classList.remove('hidden');
+  try { sessionStorage.setItem('selected_symptom', id); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.opt').forEach((btn) => {
+  btn.addEventListener('click', () => showResult(btn.dataset.id));
+});
+
+backBtn.addEventListener('click', () => {
+  step2.classList.add('hidden');
+  step1.classList.remove('hidden');
+  try { sessionStorage.removeItem('selected_symptom'); } catch (e) {}
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+try {
+  const prev = sessionStorage.getItem('selected_symptom');
+  if (prev && DATA[prev]) showResult(prev);
+} catch (e) {}
+</script>
+</body>
+</html>
