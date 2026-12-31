@@ -16,9 +16,14 @@
 <meta property="og:title" content="일산·고양·파주·김포 동파 해빙 | 퍼펙트수도설비">
 <meta property="og:description" content="15년 이상 경력의 퍼펙트수도설비가 스팀 해빙으로 얼어붙은 수도배관을 녹입니다. 겨울철 해빙 연중무휴·24시간 상담 010-4848-2567.">
 <meta property="og:url" content="https://perfectfixing.github.io/thaw.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://perfectfixing.github.io/hero-bg-frozen.jpg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:image:alt" content="성에와 고드름이 얼어붙은 황동 수도꼭지와 배관">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="일산·고양·파주·김포 동파 해빙 | 퍼펙트수도설비">
 <meta name="twitter:description" content="스팀 해빙으로 얼어붙은 수도배관을 녹입니다. 겨울철 해빙 연중무휴·24시간 상담 010-4848-2567.">
+<meta name="twitter:image" content="https://perfectfixing.github.io/hero-bg-frozen.jpg">
 
 <!-- Schema.org: Plumber + FAQPage -->
 <script type="application/ld+json">
@@ -322,10 +327,14 @@
     overflow: hidden;
     padding: 16px 0 38px;
     border-bottom: 1px solid var(--line);
-    background:
-      radial-gradient(560px 320px at 82% -10%, rgba(90, 165, 255, 0.28), transparent 70%),
-      radial-gradient(420px 300px at 8% 108%, rgba(46, 134, 255, 0.2), transparent 70%),
-      linear-gradient(180deg, #07152b 0%, #0b1e3c 100%);
+    background-color: #07152b;
+    background-image:
+      linear-gradient(90deg, rgba(6, 16, 32, 0.86) 0%, rgba(6, 16, 32, 0.82) 30%, rgba(6, 16, 32, 0.58) 58%, rgba(6, 16, 32, 0.46) 100%),
+      linear-gradient(180deg, rgba(6, 16, 32, 0.5) 0%, rgba(6, 16, 32, 0) 22%, rgba(6, 16, 32, 0) 74%, rgba(6, 16, 32, 0.55) 100%),
+      url("hero-bg-frozen.jpg");
+    background-size: cover, cover, cover;
+    background-position: center, center, center;
+    background-repeat: no-repeat;
   }
 
   .hero::after {
@@ -1058,6 +1067,16 @@
       padding-top: 44px;
     }
     .hero-side { display: block; }
+  }
+
+  @media (max-width: 759px) {
+    .hero {
+      background-image:
+        linear-gradient(180deg, rgba(6, 16, 32, 0.86) 0%, rgba(6, 16, 32, 0.70) 30%, rgba(6, 16, 32, 0.74) 68%, rgba(6, 16, 32, 0.88) 100%),
+        url("hero-bg-frozen.jpg");
+      background-size: cover, cover;
+      background-position: center, center;
+    }
   }
 
   @media (max-width: 720px) {
